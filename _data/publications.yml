@@ -2,7 +2,7 @@
 # Rebuilt from ORCID by scripts/sync_orcid.py.
 # Fix mistakes in your ORCID record, not here.
 
-generated: 23 November 2026
+generated: 30 November 2026
 source: https://orcid.org/0000-0002-8233-6071
 count: 129
 recent:
@@ -180,6 +180,13 @@ groups:
     venue: arXiv
     year: 2026
     url: https://doi.org/10.48550/arXiv.2603.05614
+  - title: Resilient by Design - Active Inference for Distributed Continuum Intelligence
+    authors: <b>P. K. Donta</b>, A. Lapkovskis, E. Mingozzi, S. Dustdar
+    venue: 2026 IEEE International Conference on Pervasive Computing and Communications Workshops and
+      other Affiliated Events (PerCom Workshops)
+    detail: pp. 477-480
+    year: 2026
+    url: https://doi.org/10.1109/PERCOMWORKSHOPS68308.2026.11585287
   - title: 'Service Orchestration in the Computing Continuum: Structural Challenges and Vision'
     authors: B. Sedlak, V. C. Pujol, I. M. de Abril, <b>P. K. Donta</b>, A. N. Toosi, S. Dustdar
     venue: IEEE Internet Computing
@@ -740,13 +747,6 @@ groups:
     detail: pp. 1-6
     year: 2026
     url: https://doi.org/10.1109/percomworkshops68308.2026.11585362
-  - title: Resilient by Design - Active Inference for Distributed Continuum Intelligence
-    authors: <b>P. K. Donta</b>, A. Lapkovskis, E. Mingozzi, S. Dustdar
-    venue: 2026 IEEE International Conference on Pervasive Computing and Communications Workshops and
-      other Affiliated Events (PerCom Workshops)
-    detail: pp. 477-480
-    year: 2026
-    url: https://doi.org/10.1109/PERCOMWORKSHOPS68308.2026.11585287
   - title: Lightweight LSTM-Based Adaptive Kafka Tuning for Predictive IoT Data Streams
     authors: Y. Wang, <b>P. K. Donta</b>, L. Lovén, S. Dustdar, N. H. Motlagh
     venue: 2025 IEEE International Conference on Quantum Software (QSW)
