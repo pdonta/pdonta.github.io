@@ -1,0 +1,91 @@
+---
+layout: default
+title: "Computing Continuum: A Quantitative Guide"
+permalink: /books/computing-continuum/
+---
+{%- include book-styles.html -%}
+{%- assign bk = site.data.computing_continuum -%}
+
+<div class="bookhero"><div class="w">
+  {%- if bk.cover -%}
+  <div class="bookhero-cover"><img src="{{ bk.cover | relative_url }}" alt="Cover of {{ bk.title }}"></div>
+  {%- endif -%}
+  <div>
+    <h1>{{ bk.title }}</h1>
+    {%- if bk.subtitle %}<p class="subtitle">{{ bk.subtitle }}</p>{% endif -%}
+    {%- if bk.people -%}
+    <p class="role">{% if bk.role %}{{ bk.role }}: {% endif %}{{ bk.people }}</p>
+    {%- endif -%}
+    <p class="meta">
+      {{ bk.publisher }}{% if bk.year %}, {{ bk.year }}{% endif %}
+      {%- if bk.isbn %} · ISBN {{ bk.isbn }}{% endif -%}
+      {%- if bk.status %} <span class="badge">{{ bk.status }}</span>{% endif -%}
+    </p>
+    <div class="chips">
+      {%- if bk.url %}<a href="{{ bk.url }}">View at publisher</a>{% endif -%}
+      <a href="{{ '/books/' | relative_url }}">All books</a>
+    </div>
+  </div>
+</div></div>
+
+{%- if bk.about and bk.about.size > 0 -%}
+<section><div class="w">
+  <h2>About the book</h2>
+  <div>
+    {%- for para in bk.about %}<p>{{ para }}</p>{% endfor -%}
+  </div>
+</div></section>
+{%- endif -%}
+
+{%- if bk.audience and bk.audience.size > 0 -%}
+<section><div class="w">
+  <h2>Who it's for</h2>
+  <ul class="ri">{% for a in bk.audience %}<li>{{ a }}</li>{% endfor %}</ul>
+</div></section>
+{%- endif -%}
+
+<section><div class="w">
+  <h2>Contents</h2>
+  <div>
+    {%- for ch in bk.chapters -%}
+    <div class="chapter">
+      <div class="cnum">{{ ch.number | default: forloop.index }}</div>
+      <div>
+        <h3>{{ ch.title }}{% if ch.status %} <span class="badge">{{ ch.status }}</span>{% endif %}</h3>
+        {%- if ch.summary %}<p>{{ ch.summary }}</p>{% endif -%}
+        {%- if ch.slides -%}
+        <p class="links"><a href="{{ ch.slides }}">Slides</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- else -%}
+    <p class="note">The table of contents is being finalised and will appear here.</p>
+    {%- endfor -%}
+  </div>
+</div></section>
+
+{%- if bk.front_matter and bk.front_matter.size > 0 -%}
+<section><div class="w">
+  <h2>Front matter</h2>
+  <ul class="svc">
+    {%- for fm in bk.front_matter -%}
+    <li>
+      <div>{% if fm.url %}<a href="{{ fm.url }}">{{ fm.name }}</a>{% else %}{{ fm.name }}{% endif %}</div>
+      {%- if fm.note %}<span>{{ fm.note }}</span>{% endif -%}
+    </li>
+    {%- endfor -%}
+  </ul>
+</div></section>
+{%- endif -%}
+
+{%- if bk.materials -%}
+<section><div class="w">
+  <h2>{{ bk.materials.heading | default: "Teaching material" }}</h2>
+  <div>
+    <p>{{ bk.materials.text }}</p>
+    {%- if bk.materials.contact_label -%}
+    <p class="links"><a href="mailto:{{ site.data.site.email }}?subject={{ bk.title | uri_escape }}">{{ bk.materials.contact_label }}</a></p>
+    {%- endif -%}
+  </div>
+</div></section>
+{%- endif -%}

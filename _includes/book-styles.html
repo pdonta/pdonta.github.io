@@ -1,0 +1,111 @@
+{%- comment -%}
+  Styles for the Books pages. Kept here rather than in
+  assets/css/style.css so the books feature is self-contained: the two
+  book pages are the only places that include it. If you ever tidy up,
+  this block can be pasted onto the end of style.css and the two
+  include lines removed.
+{%- endcomment -%}
+<style>
+/* --- Books ------------------------------------------------------- */
+
+/* Listing row: cover on the left, details on the right. */
+.bookrow {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0 1.6rem;
+  padding-bottom: 1.8rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--hair);
+}
+.bookrow:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.bookrow.nocover { grid-template-columns: minmax(0, 1fr); }
+
+.bookcover img,
+.bookhero-cover img {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--rule);
+  background: var(--hair);
+}
+
+.bookbody h3 {
+  margin: 0 0 .2rem;
+  font-size: 1.1rem; font-weight: 600;
+  line-height: 1.32; letter-spacing: -.01em;
+}
+.bookbody .meta,
+.bookhero .meta {
+  margin: 0 0 .25rem;
+  font-size: .85rem; color: var(--soft);
+}
+.bookbody p { font-size: .94rem; margin: .55rem 0 0; }
+.subtitle { margin: 0 0 .35rem; font-size: .95rem; color: var(--soft); }
+
+/* Status badge: "In preparation", "Draft" */
+.badge {
+  display: inline-block;
+  font-size: .7rem; font-weight: 500;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  padding: 0 .32rem;
+  vertical-align: .08em;
+  white-space: nowrap;
+}
+
+/* Row of links under a book, chapter or news item */
+.links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .6rem; font-size: .87rem; }
+.links:empty { display: none; }
+
+/* --- Book detail page -------------------------------------------- */
+
+.bookhero { padding: 3.2rem 0 2.4rem; border-bottom: 1px solid var(--rule); }
+.bookhero .w {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0 2.6rem;
+  align-items: start;
+}
+.bookhero h1 {
+  margin: 0 0 .5rem;
+  font-size: 2rem; font-weight: 600;
+  letter-spacing: -.028em; line-height: 1.1;
+  text-wrap: balance;
+}
+.bookhero .role { margin: 0 0 .45rem; font-size: .98rem; color: var(--ink); }
+.bookhero .chips { margin-top: 1.1rem; }
+
+/* Chapters: a genuine sequence, so numbering carries meaning here */
+.chapter {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0 1.1rem;
+  padding: .95rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.chapter:first-child { padding-top: 0; }
+.chapter:last-child { border-bottom: 0; }
+.chapter .cnum {
+  font-size: .85rem; color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  padding-top: .18rem;
+}
+.chapter h3 {
+  margin: 0 0 .2rem;
+  font-size: 1rem; font-weight: 600; line-height: 1.38;
+}
+.chapter p { font-size: .92rem; color: var(--soft); margin: 0; }
+
+@media (max-width: 52rem) {
+  .bookrow { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1.1rem; }
+  .bookhero { padding: 2.2rem 0 1.8rem; }
+  .bookhero .w { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .bookhero-cover { max-width: 9rem; }
+  .bookhero h1 { font-size: 1.6rem; }
+  .chapter { grid-template-columns: 1.8rem minmax(0, 1fr); gap: 0 .8rem; }
+}
+
+@media print {
+  .bookhero { padding: 0 0 1rem; }
+  .bookrow, .chapter { break-inside: avoid; }
+}
+</style>

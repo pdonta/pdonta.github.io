@@ -1,0 +1,81 @@
+# ===============================================================
+# The Computing Continuum book page.
+#
+# Everything on /books/computing-continuum/ comes from this file.
+# Chapters can be added a few at a time — the page handles an empty
+# list, a partial list, or a full one without looking unfinished.
+# ===============================================================
+
+title: "Computing Continuum: A Quantitative Guide"
+role: Authors
+people: "<b>Praveen Kumar Donta</b> and Schahram Dustdar"
+publisher: Springer
+year: 2027
+status: In preparation
+isbn: "9783032426703"
+cover: /assets/img/CC.png
+url: https://link.springer.com/book/9783032426703
+
+# The paragraphs at the top of the page.
+about:
+  - >-
+    Most writing on the computing continuum is descriptive: it names the tiers,
+    sketches the architecture, and lists the open problems. This book takes the
+    quantitative route instead. It asks what can be measured about a system that
+    spans sensing devices, edge nodes and the cloud, which models predict that
+    behaviour, and how to reason about the trade-offs with numbers rather than
+    diagrams.
+  - >-
+    It is written to be taught from. Each chapter builds from a problem
+    statement to a model, works the analysis through, and ends with exercises
+    that can be set as coursework.
+
+# Who it's for. Delete the block if you'd rather not say.
+audience:
+  - Graduate students taking a course on distributed or edge systems
+  - Researchers moving into the continuum from cloud or networking
+  - Practitioners sizing deployments that span device, edge and cloud
+
+# Front matter and supporting sections. `url` is optional — without one
+# the entry is listed but not linked.
+front_matter:
+  - name: Preface
+  - name: Notation and conventions
+  - name: How to use this book in a course
+
+# ---------------------------------------------------------------
+# Chapters.
+#
+# number   shown in the left column
+# title    required
+# summary  two or three sentences; omit while still drafting
+# status   optional badge, e.g. "Draft", "In review"
+# slides   optional link to the editable slide deck for the chapter
+#
+# Replace the placeholders below with your real chapter list. Delete
+# any you don't need — the page adapts. Remove all of them and the
+# page shows a short "table of contents in preparation" note instead.
+# ---------------------------------------------------------------
+chapters:
+  - number: 1
+    title: "PLACEHOLDER — replace with your first chapter title"
+    status: Draft
+    summary: >-
+      Two or three sentences on what the chapter covers and what the reader
+      can do by the end of it. Delete the `summary` line entirely while a
+      chapter is still being drafted — the title alone renders fine.
+
+  - number: 2
+    title: "PLACEHOLDER — replace with your second chapter title"
+    summary: >-
+      Chapters with no `status` show no badge. Add `slides:` with a URL once
+      a deck exists for the chapter and a Slides link appears beside it.
+
+# Note shown under the chapter list. Delete the block to hide it.
+materials:
+  heading: Slides and teaching material
+  text: >-
+    Editable slide decks are being prepared alongside the chapters. If you are
+    teaching from the book and would like the current drafts, email me and I
+    will send what exists.
+  contact_label: Request the slides

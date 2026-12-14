@@ -5,32 +5,46 @@ permalink: /publications/
 ---
 {%- assign pubs = site.data.publications -%}
 
+{%- comment -%}
+  Books are deliberately excluded here — they have their own page, with
+  covers and descriptions, maintained by hand in _data/books.yml.
+{%- endcomment -%}
+{%- assign shown = 0 -%}
+{%- for g in pubs.groups -%}
+  {%- unless g.type == "Books" -%}{%- assign shown = shown | plus: g.items.size -%}{%- endunless -%}
+{%- endfor -%}
+
 <div class="phead"><div class="w">
   <h1>Publications</h1>
-  <p>Synced automatically from ORCID, with bibliographic detail from Crossref.
-     For the citation counts, see <a href="{{ site.data.site.links[0].url }}">Google Scholar</a>.</p>
+  <p>Synced automatically from ORCID, with bibliographic detail from Crossref and
+     DataCite. Books are listed on the <a href="{{ '/books/' | relative_url }}">books page</a>;
+     for citation counts, see <a href="{{ site.data.site.links[0].url }}">Google Scholar</a>.</p>
 </div></div>
 
-{%- if pubs.groups and pubs.groups.size > 0 -%}
+{%- if shown > 0 -%}
 <section><div class="w">
   <h2>Jump to</h2>
   <div>
     <div class="pubnav">
       {%- for g in pubs.groups -%}
+      {%- unless g.type == "Books" -%}
       <a href="#{{ g.type | slugify }}">{{ g.type }} ({{ g.items.size }})</a>
+      {%- endunless -%}
       {%- endfor -%}
     </div>
-    <p class="note">{{ pubs.count }} records in total. Last synced {{ pubs.generated }}.</p>
+    <p class="note">{{ shown }} records in total. Last synced {{ pubs.generated }}.</p>
   </div>
 </div></section>
 
 {%- for g in pubs.groups -%}
+{%- unless g.type == "Books" -%}
 <section id="{{ g.type | slugify }}"><div class="w">
   <h2>{{ g.type }}</h2>
   <div>
     {%- for p in g.items -%}{%- include pub.html p=p -%}{%- endfor -%}
   </div>
 </div></section>
+{%- endunless -%}
 {%- endfor -%}
 
 {%- else -%}

@@ -1,0 +1,55 @@
+---
+layout: default
+title: Books
+permalink: /books/
+---
+{%- include book-styles.html -%}
+{%- assign list = site.data.books.books -%}
+
+<div class="phead"><div class="w">
+  <h1>Books</h1>
+  <p>Authored and edited volumes. Chapters and articles are on the
+     <a href="{{ '/publications/' | relative_url }}">publications page</a>.</p>
+</div></div>
+
+<section><div class="w">
+  <h2>{{ list.size }} {% if list.size == 1 %}volume{% else %}volumes{% endif %}</h2>
+  <div>
+    {%- for b in list -%}
+    <article class="bookrow{% unless b.cover %} nocover{% endunless %}">
+      {%- if b.cover -%}
+      <div class="bookcover">
+        {%- if b.page -%}
+        <a href="{{ b.page | relative_url }}"><img src="{{ b.cover | relative_url }}" alt="Cover of {{ b.title }}"></a>
+        {%- else -%}
+        <img src="{{ b.cover | relative_url }}" alt="Cover of {{ b.title }}">
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+      <div class="bookbody">
+        <h3>
+          {%- if b.page -%}<a href="{{ b.page | relative_url }}">{{ b.title }}</a>
+          {%- elsif b.url -%}<a href="{{ b.url }}">{{ b.title }}</a>
+          {%- else -%}{{ b.title }}{%- endif -%}
+        </h3>
+        {%- if b.subtitle %}<p class="subtitle">{{ b.subtitle }}</p>{% endif -%}
+        {%- if b.people -%}
+        <p class="meta">{% if b.role %}{{ b.role }}: {% endif %}{{ b.people }}</p>
+        {%- endif -%}
+        <p class="meta">
+          {{ b.publisher }}{% if b.year %}, {{ b.year }}{% endif %}
+          {%- if b.isbn %} · ISBN {{ b.isbn }}{% endif -%}
+          {%- if b.status %} <span class="badge">{{ b.status }}</span>{% endif -%}
+        </p>
+        {%- if b.blurb %}<p>{{ b.blurb }}</p>{% endif -%}
+        <p class="links">
+          {%- if b.page %}<a href="{{ b.page | relative_url }}">Chapters and details</a>{% endif -%}
+          {%- if b.url %}<a href="{{ b.url }}">View at publisher</a>{% endif -%}
+        </p>
+      </div>
+    </article>
+    {%- else -%}
+    <p class="note">No books listed yet.</p>
+    {%- endfor -%}
+  </div>
+</div></section>

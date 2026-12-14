@@ -1,0 +1,66 @@
+# ===============================================================
+# Books — maintained by hand, NOT synced from ORCID.
+#
+# This is deliberate: books need covers, descriptions and ordering
+# that ORCID has no field for. Add a new book by copying one of the
+# blocks below. Nothing else needs changing.
+#
+# Fields:
+#   title        required
+#   subtitle     optional, shown under the title
+#   role         "Author", "Authors", "Editor", "Editors", "Co-editor"
+#   people       the full author or editor list, your name in <b>…</b>
+#   publisher    e.g. Springer
+#   year         or "2027" / "forthcoming"
+#   status       optional badge, e.g. "In preparation", "Forthcoming"
+#   isbn         optional
+#   cover        path to the cover image, e.g. /assets/img/CC.png
+#   url          publisher's page — where "View at publisher" goes
+#   page         optional, internal page for books that have one
+#   blurb        two or three sentences for the listing
+#
+# Order here is the order on the page. Newest or most prominent first.
+# ===============================================================
+
+books:
+  - title: "Computing Continuum: A Quantitative Guide"
+    role: Authors
+    people: "<b>P. K. Donta</b> and S. Dustdar"
+    publisher: Springer
+    year: 2027
+    status: In preparation
+    cover: /assets/img/CC.png
+    url: https://link.springer.com/book/9783032426703
+    page: /books/computing-continuum/
+    blurb: >-
+      A quantitative treatment of the computing continuum: how to model,
+      measure and reason about systems that span sensing devices, edge nodes
+      and the cloud. Written as a course text, with worked analysis rather
+      than survey coverage.
+
+  - title: Learning Techniques for the Internet of Things
+    role: Editors
+    people: "<b>P. K. Donta</b>, A. Hazra and L. Lovén"
+    publisher: Springer
+    year: 2025
+    cover: /assets/img/LTIoT.png
+    url: https://doi.org/10.1007/978-3-031-50514-0
+    blurb: >-
+      An edited volume on machine learning for IoT systems, covering learning
+      at the device, edge and cloud tiers and the trade-offs between them.
+
+  # ---------------------------------------------------------------
+  # Copy this block to add a book. Delete the leading "# " from each
+  # line. A book with no `page:` simply links out to the publisher.
+  # ---------------------------------------------------------------
+  # - title: Title of the book
+  #   subtitle: Optional subtitle
+  #   role: Editors
+  #   people: "<b>P. K. Donta</b>, A. N. Other"
+  #   publisher: Springer
+  #   year: 2028
+  #   status: Forthcoming
+  #   cover: /assets/img/filename.png
+  #   url: https://link.springer.com/book/...
+  #   blurb: >-
+  #     Two or three sentences about the book.
