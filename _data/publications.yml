@@ -2,9 +2,9 @@
 # Rebuilt from ORCID by scripts/sync_orcid.py.
 # Fix mistakes in your ORCID record, not here.
 
-generated: 14 December 2026
+generated: 21 December 2026
 source: https://orcid.org/0000-0002-8233-6071
-count: 127
+count: 128
 recent:
 - title: Digital Twin for Intent-driven Edge Networks
   authors: A. Kumar, S. Roy, <b>P. K. Donta</b>, D. Kumar Sah
@@ -122,6 +122,9 @@ groups:
     detail: vol. 263, pp. 120197
     year: 2026
     url: https://doi.org/10.1016/J.MEASUREMENT.2025.120197
+  - title: Generative Markov Modeling Framework for Distributed Computing Systems
+    venue: ArXiv
+    year: 2026
   - title: 'Guest Editorial: SPECIAL ISSUE ON TinyML for Edge-Driven 6G Networks'
     authors: A. H. Sodhro, H. Q. Ngo, R. L. Aguiar, <b>P. K. Donta</b>, H. Huang, S. M. Razavi
     venue: IEEE Wireless Communications
